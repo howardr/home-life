@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home Life</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b4c7d0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Home Life">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "/vendor/three/build/three.module.js",
+  "three/addons/": "/vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="map" aria-label="Map of home"></canvas>
+<div id="pins" aria-hidden="true"></div>
+<div id="spot" hidden></div>
+
+<div id="places" role="group" aria-label="Places">
+  <button type="button" data-place="home" aria-pressed="true">Home</button>
+  <button type="button" data-place="ut" aria-pressed="false">UT</button>
+</div>
+
+<section id="card" hidden aria-live="polite">
+  <header><span id="num"></span><h1 id="name"></h1><button id="close" type="button" aria-label="Close">
+    <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div id="lawn" role="group" aria-label="How the lawn is doing" hidden>
+    <button type="button" data-lawn="mowed" aria-pressed="true">Mowed<small>healthy</small></button>
+    <button type="button" data-lawn="long" aria-pressed="false">Long<small>overgrown</small></button>
+    <button type="button" data-lawn="dry" aria-pressed="false">Dry<small>needs water</small></button>
+    <button type="button" data-lawn="dormant" aria-pressed="false">Dormant<small>resting</small></button>
+    <button type="button" data-lawn="dirt" aria-pressed="false">Dirt<small>summer</small></button>
+    <button type="button" data-lawn="seeded" aria-pressed="false">Seeded<small>new grass</small></button>
+  </div>
+  <button id="sonos" type="button" aria-pressed="false" hidden>Office speakers<small>off</small></button>
+  <button id="leaves" type="button" aria-pressed="false" hidden>Leaves and twigs<small>need picking up</small></button>
+  <ul id="notes"></ul>
+  <form id="write">
+    <textarea id="text" rows="1" maxlength="2000" placeholder="What should change?" aria-label="Note"></textarea>
+    <button type="submit">Save</button>
+  </form>
+  <p id="status" role="status"></p>
+</section>
+
+<div id="lights" role="group" aria-label="Tower lights" hidden>
+  <button type="button" data-lights="normal">Normal</button>
+  <button type="button" data-lights="top">Orange top</button>
+  <button type="button" data-lights="all">All orange</button>
+  <button type="button" data-lights="one" aria-label="All orange with a 1 in the windows">1</button>
+  <button type="button" data-lights="ut" aria-label="All orange with UT in the windows">UT</button>
+</div>
+
+<div id="homebar" role="group" aria-label="At home">
+  <button type="button" data-x="up" aria-pressed="false">Christmas</button>
+  <button type="button" data-x="lit" aria-pressed="false">Lights</button>
+  <button type="button" data-x="night" aria-pressed="false">Night</button>
+</div>
+
+<nav>
+  <button id="roof" type="button">Roof off</button>
+  <button id="labels" type="button" aria-pressed="false">Numbers</button>
+  <button id="reset" type="button">Reset view</button>
+</nav>
+<script type="module" src="app.js"></script>
+</body>
+</html>

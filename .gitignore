@@ -1,0 +1,10 @@
+node_modules/
+dist/
+data/
+.DS_Store
+.env*
+# Source photos and models: they carry GPS and an address
+*.skp
+*.jpg
+*.jpeg
+*.heic
